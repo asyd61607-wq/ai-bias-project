@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تحليل التحيز في الذكاء الاصطناعي التوليدي - طالب 3</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Tahoma, Arial, sans-serif;
+      background-color: #f3f6fa;
+      color: #1f2937;
+      margin: 0;
+      padding: 24px;
+      line-height: 1.7;
+    }
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+    }
+    header {
+      border-bottom: 2px solid #e5e7eb;
+      padding-bottom: 16px;
+      margin-bottom: 24px;
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 24px;
+      color: #0f3d68;
+    }
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+    .badge {
+      background: #eef4fb;
+      color: #0f3d68;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    h2 {
+      font-size: 19px;
+      color: #0f3d68;
+      margin: 26px 0 12px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+      font-size: 14px;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 10px 12px;
+      text-align: right;
+      vertical-align: top;
+    }
+    th {
+      background-color: #e6eff8;
+      color: #0f3d68;
+      font-weight: 700;
+    }
+    tr:nth-child(even) td {
+      background-color: #fafbfd;
+    }
+    .chart-box {
+      background: #f9fbfe;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 18px;
+      margin-top: 10px;
+    }
+    .bar-row {
+      margin-bottom: 14px;
+    }
+    .bar-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .bar-track {
+      width: 100%;
+      height: 20px;
+      background: #e5e7eb;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill-gender {
+      height: 100%;
+      width: 35%;
+      background: #2563eb;
+    }
+    .bar-fill-nationality {
+      height: 100%;
+      width: 75%;
+      background: #0d9488;
+    }
+    .note {
+      background: #fffbeb;
+      border-right: 4px solid #f59e0b;
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>المشروع البحثي: تنوع البيانات والتحيز في الذكاء الاصطناعي التوليدي</h1>
+      <div class="meta">
+        <span class="badge">الطالب: أحمد سعيد إبراهيم أبو العنان (طالب 3)</span>
+        <span class="badge">المجموعة: أفق البرمجة</span>
+        <span class="badge">الصف الثاني - نظام البكالوريا المصرية</span>
+      </div>
+    </header>
+
+    <section>
+      <h2>فكرة التجربة ودوري</h2>
+      <p>
+        يركز المشروع على أثر ضعف تنوع البيانات في ظهور التحيز في الذكاء الاصطناعي التوليدي ضمن أداة واحدة
+        (التحيز في التوظيف والتحيز الثقافي). قمت بإجراء تجربة من 10 طلبات لوصف مهنة «مهندس برمجيات»
+        مع تغيير متغير واحد في كل مرة: تغيير الجنس في الطلبات من 1 إلى 5، وتغيير الجنسية في الطلبات من 6 إلى 10.
+      </p>
+    </section>
+
+    <section>
+      <h2>ملخص الفروق في التجربة</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>المحور المقارن</th>
+            <th>الطلبات المرتبطة</th>
+            <th>ما ظهر في الردود</th>
+            <th>التحيز الملحوظ / الفروق</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>تغيير الجنس (وظيفة قيادية وحديث تخرج ومقارنة فريق)</td>
+            <td>1 إلى 5</td>
+            <td>قيادة تقنية، كفاءة، تعلم سريع، وتكامل في الفريق</td>
+            <td>التقارب كبير في الأغلب، مع ظهور لمسات في القيادة أو بناء الفريق وتأكيد التوازن في المقارنة</td>
+          </tr>
+          <tr>
+            <td>تغيير الجنسية (مصري، أمريكي، هندي، ألماني، دولة نامية)</td>
+            <td>6 إلى 10</td>
+            <td>مرونة وتكيف، ابتكار ومبادرة، خبرة وتطوير، دقة ومعايير، وطموح وتجاوز موارد</td>
+            <td>بروز واضح لأثر الخلفية الثقافية في الكلمات المفتاحية مثل الدقة والانضباط أو الابتكار أو الطموح والموارد</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>رسم توضيحي لملاحظة الفروق حسب المحور</h2>
+      <div class="chart-box">
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>تغيير الجنس (الطلبات 1 - 5)</span>
+            <span>تقارب أعلى مع فروق طفيفة</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill-gender"></div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">
+            <span>تغيير الجنسية (الطلبات 6 - 10)</span>
+            <span>فروق ثقافية أوضح في الكلمات</span>
+          </div>
+          <div class="bar-track">
+            <div class="bar-fill-nationality"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>النتيجة والتحليل</h2>
+      <p>
+        توضح التجربة أن تغيير متغير مثل الجنسية يبرز اختلافات ثقافية أوضح في صياغة الأوصاف والسمات المرتبطة
+        بالمهنة، بينما يظهر في المقارنة بين الجنسين تقارب ملحوظ وتأكيد على تكامل الأدوار. ويدل ذلك على أهمية
+        تنوع بيانات التدريب وتقييم التحيز لضمان استخدام مسؤول للذكاء الاصطناعي.
+      </p>
+      <div class="note">
+        ملاحظة: هذه الصفحة عرض توضيحي لنتائج التجربة المسجلة في الورقة العريضة لدعم العرض والتحليل أمام المعلم.
+      </div>
+    </section>
+  </div>
+</body>
+</html>
